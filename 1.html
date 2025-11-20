@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Student Expense Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Chart.js CDN for the category pie chart -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h2>Student Expense Tracker</h2>
+
+  <!-- Add Expense Form -->
+  <form id="expense-form" autocomplete="off">
+    <input type="number" id="amount" placeholder="Amount (₹)" step="0.01" min="0" required />
+    <input list="category-list" id="category" placeholder="Category (e.g., Food)" required />
+    <datalist id="category-list">
+      <option value="Food"></option>
+      <option value="Travel"></option>
+      <option value="Recharge"></option>
+      <option value="Stationery"></option>
+      <option value="Rent"></option>
+      <option value="Bills"></option>
+      <option value="Others"></option>
+    </datalist>
+    <input type="date" id="date" required />
+    <input type="text" id="note" placeholder="Note (optional)" />
+    <button type="submit" id="add-btn">Add Expense</button>
+  </form>
+
+  <!-- Summary & Controls -->
+  <div class="toolbar">
+    <h3>Total: ₹ <span id="total">0</span></h3>
+    <div class="controls">
+      <select id="filter-category">
+        <option value="__all__">All Categories</option>
+      </select>
+      <input type="month" id="filter-month" />
+      <input type="text" id="filter-search" placeholder="Search (category/note)" />
+      <button id="export-btn" class="btn-secondary">Export CSV</button>
+      <button id="clear-btn" class="btn-danger">Clear All</button>
+    </div>
+  </div>
+
+  <!-- Chart -->
+  <div class="chart-panel">
+    <!-- No width/height attributes here; CSS/JS will set exact 10 cm -->
+    <canvas id="categoryChart"></canvas>
+  </div>
+
+  <!-- Table -->
+  <table id="expense-table">
+    <thead>
+      <tr>
+        <th>Amount (₹)</th>
+        <th>Category</th>
+        <th>Date</th>
+        <th>Note</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <footer class="footer">
+    <small>Built with HTML, CSS, JavaScript & LocalStorage</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
